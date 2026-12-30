@@ -1,0 +1,24 @@
+# 旧备份不提交（如果整个项目也要包含 electric2，就把这行删掉）
+electric2/
+
+# IDEA 配置
+.idea/
+electric/.idea/
+*.iml
+
+# Maven 编译产物
+**/target/
+*.class
+
+# 前端依赖和构建产物
+**/node_modules/
+**/dist/
+
+# Python 缓存
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# 日志和临时文件
+*.log

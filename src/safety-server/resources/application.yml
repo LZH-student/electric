@@ -1,0 +1,87 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: ai-on-site-supervision
+  # 默认激活 MySQL（root / 123456）；无 MySQL 时可用 --spring.profiles.active=h2 切换内置 H2 文件库
+  profiles:
+    active: mysql
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 30MB
+
+  # 数据源连接池（账号密码见 application-mysql.yml / application-h2.yml）
+  datasource:
+    type: com.alibaba.druid.pool.DruidDataSource
+    druid:
+      initial-size: 5
+      min-idle: 5
+      max-active: 20
+      max-wait: 60000
+      test-while-idle: true
+      validation-query: SELECT 1
+
+  # 启动时自动执行建表脚本（兼容 MySQL 8 / H2 MODE=MySQL）
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:schema.sql
+      continue-on-error: true
+
+  # 静态资源与前端单端口部署
+  web:
+    resources:
+      static-locations: classpath:/static/
+
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: Asia/Shanghai
+
+# MyBatis-Plus
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  global-config:
+    db-config:
+      id-type: auto
+      logic-delete-field: deleted
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+
+#  JWT 配置（仿照 power-repair-main）
+jwt:
+  secret: ai-on-site-supervision-jwt-secret-key-min-256bits!!
+  expiration: 86400000
+
+# 视频接入与 AI 识别模拟
+video:
+  simulator:
+    enabled: true
+    interval-ms: 9000
+
+# AI 辅助决策（本地规则 + 知识库检索；可选接入 OpenAI 兼容大模型）
+ai:
+  llm:
+    enabled: false
+    api-url: ""
+    api-key: ""
+    model: qwen-plus
+
+# 告警大屏实时推送
+dashboard:
+  refresh-interval-ms: 3000
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+
+logging:
+  level:
+    com.power.safety: INFO
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n"

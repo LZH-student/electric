@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<title>登录 - 电力施工现场AI安全监管平台</title>
+<link rel="stylesheet" href="base.css">
+<style>
+html,body{height:100%;overflow:hidden;background:#06122B}
+#stage{position:absolute;left:50%;top:50%;width:1440px;height:900px;transform:translate(-50%,-50%);transform-origin:center center}
+.login{display:flex;width:1440px;height:900px;overflow:hidden;background:#F4F7FC}
+/* 左侧品牌区 */
+.hero{width:880px;height:900px;position:relative;background:linear-gradient(155deg,#071533 0%,#0A2352 48%,#061229 100%);overflow:hidden;flex-shrink:0}
+.hero .grid{position:absolute;inset:0;background-image:linear-gradient(rgba(70,140,255,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(70,140,255,.09) 1px,transparent 1px);background-size:48px 48px;mask-image:radial-gradient(ellipse at 60% 45%,#000 20%,transparent 78%)}
+.hero .glow1{position:absolute;width:720px;height:720px;left:220px;top:-120px;background:radial-gradient(circle,rgba(22,120,255,.30),transparent 66%);border-radius:50%}
+.hero .glow2{position:absolute;width:560px;height:560px;left:-160px;bottom:-160px;background:radial-gradient(circle,rgba(0,212,255,.16),transparent 65%);border-radius:50%}
+.hero .scene{position:absolute;left:0;bottom:0;width:880px;height:470px;opacity:.95}
+.hero .top-brand{position:absolute;left:64px;top:52px;display:flex;align-items:center;gap:14px;z-index:3}
+.brand-mark{width:46px;height:46px;border-radius:12px;background:linear-gradient(135deg,#2A88FF,#00D4FF);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 26px rgba(0,168,255,.45)}
+.brand-cn{font-size:16px;font-weight:700;color:#fff;letter-spacing:1px}
+.brand-en{font-size:10px;color:#7FA3DA;letter-spacing:2px;margin-top:3px}
+.hero .copy{position:absolute;left:64px;top:186px;z-index:3}
+.kicker{display:inline-flex;align-items:center;gap:8px;height:28px;padding:0 13px;border:1px solid rgba(0,212,255,.35);border-radius:20px;background:rgba(0,212,255,.08);color:#5BE1FF;font-size:11px;letter-spacing:1.2px;font-weight:600}
+.kicker .pulse{width:7px;height:7px;border-radius:50%;background:#00E5A0;box-shadow:0 0 10px #00E5A0}
+.hero h1{font-size:50px;line-height:1.28;color:#fff;font-weight:800;letter-spacing:1px;margin-top:26px;text-shadow:0 6px 30px rgba(0,0,0,.3)}
+.hero h1 .ai{background:linear-gradient(90deg,#4DA3FF,#00E5FF);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .slogan{font-size:16px;color:#B9D3FA;letter-spacing:1.6px;margin-top:20px;font-weight:400}
+.hero .slogan span{color:#3E6FA8;margin:0 9px}
+.feats{position:absolute;left:64px;top:520px;display:flex;gap:12px;z-index:3}
+.feat{width:176px;height:92px;border-radius:10px;background:rgba(12,34,74,.62);border:1px solid rgba(86,150,255,.22);backdrop-filter:blur(6px);padding:14px 15px}
+.feat .ico{width:28px;height:28px;border-radius:7px;background:rgba(0,212,255,.14);display:flex;align-items:center;justify-content:center;margin-bottom:9px}
+.feat .ico svg{width:16px;height:16px;stroke:#4CD9FF}
+.feat b{display:block;font-size:13px;color:#fff;font-weight:600}
+.feat small{display:block;font-size:10px;color:#82A2D4;margin-top:4px;letter-spacing:.3px}
+.hero .foot{position:absolute;left:64px;bottom:34px;color:#5D7DAE;font-size:11px;letter-spacing:.8px;z-index:3}
+.hero .foot b{color:#8FB0E0;font-weight:600}
+
+/* 右侧登录表单区 */
+.panel{width:560px;height:900px;background:#F7F9FD;display:flex;align-items:center;justify-content:center;position:relative;border-left:1px solid #E4EAF5}
+.panel .corner{position:absolute;right:0;top:0;width:120px;height:120px;background:linear-gradient(225deg,rgba(22,93,255,.06),transparent)}
+.form-card{width:404px;background:#fff;border-radius:16px;padding:40px 42px 28px;box-shadow:0 18px 60px rgba(18,45,96,.09);border:1px solid #EDF1F8}
+.form-head{text-align:center;margin-bottom:24px}
+.form-head .mini{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,#1E7BFF,#00D4FF);display:flex;align-items:center;justify-content:center;margin:0 auto 16px;box-shadow:0 6px 18px rgba(22,93,255,.32)}
+.form-head h2{font-size:23px;font-weight:700;color:#101B30;letter-spacing:.5px}
+.form-head p{font-size:12px;color:#8A97AD;margin-top:8px}
+.field2{margin-bottom:15px}
+.field2 label{display:block;font-size:12px;font-weight:600;color:#41506B;margin-bottom:7px}
+.inp{height:44px;border:1.5px solid #E4EAF4;border-radius:8px;background:#FBFCFE;display:flex;align-items:center;gap:10px;padding:0 14px;transition:.2s}
+.inp.focus{border-color:var(--brand);background:#fff;box-shadow:0 0 0 3px rgba(22,93,255,.1)}
+.inp svg{width:17px;height:17px;stroke:#9AA8BF;flex-shrink:0}
+.inp input{border:0;background:transparent;flex:1;font-size:13px;color:#1B2436;min-width:0}
+.inp input::placeholder{color:#AAB6C9}
+.inp .arrow{margin-left:auto;width:6px;height:6px;border-right:1.5px solid #9AA8BF;border-bottom:1.5px solid #9AA8BF;transform:rotate(45deg);margin-right:4px;flex-shrink:0}
+#role{border:0;background:transparent;flex:1;font:600 13px var(--font);color:#1B2436;appearance:none;-webkit-appearance:none;outline:none;cursor:pointer;padding:0;min-width:0}
+.eye{cursor:pointer;display:flex;align-items:center}
+.code-row{display:flex;gap:10px}
+.code-row .inp{flex:1}
+.captcha{width:112px;height:44px;border-radius:8px;border:1px solid #DCE5F2;background:linear-gradient(135deg,#EAF2FF,#F4F8FF);overflow:hidden;flex-shrink:0;cursor:pointer}
+.captcha svg{display:block}
+.opts{display:flex;align-items:center;justify-content:space-between;margin:4px 0 14px;font-size:12px;color:#6B7A90}
+.chk{display:flex;align-items:center;gap:7px;cursor:pointer;user-select:none}
+.chk .box{width:15px;height:15px;border-radius:4px;background:var(--brand);display:flex;align-items:center;justify-content:center}
+.chk .box svg{width:10px;height:10px;stroke:#fff;stroke-width:3}
+.chk.off .box{background:#fff;border:1.5px solid #D5DEEB}
+.chk.off .box svg{opacity:0}
+.opts .link{font-size:12px;cursor:pointer}
+.err{min-height:18px;font-size:12px;color:#F53F3F;font-weight:600;margin:-4px 0 8px;text-align:center;letter-spacing:.2px}
+.submit{width:100%;height:46px;border-radius:8px;background:linear-gradient(90deg,#165DFF,#0E8BFF);color:#fff;font-size:15px;font-weight:700;letter-spacing:3px;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 8px 22px rgba(22,93,255,.32);cursor:pointer;border:0;user-select:none}
+.submit.busy{opacity:.7;pointer-events:none}
+.secure{margin-top:20px;padding-top:16px;border-top:1px dashed #E4EAF4;display:flex;align-items:center;justify-content:center;gap:6px;font-size:11px;color:#98A5BA}
+.secure svg{width:14px;height:14px;stroke:#00B42A}
+.demo-tip{margin-top:10px;font-size:11px;color:#5D7DAE;text-align:center;line-height:1.6}
+.demo-tip b{color:#165DFF;font-weight:600}
+.panel .version{position:absolute;bottom:22px;width:100%;text-align:center;font-size:11px;color:#A6B2C6}
+</style></head><body>
+<div id="stage">
+<div class="login">
+  <div class="hero">
+    <div class="grid"></div><div class="glow1"></div><div class="glow2"></div>
+    <!-- 电力施工现场剪影场景 -->
+    <svg class="scene" viewBox="0 0 880 470" preserveAspectRatio="xMidYMax slice">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0B2A5E" stop-opacity="0"/><stop offset="1" stop-color="#0A1E44" stop-opacity=".7"/></linearGradient>
+        <linearGradient id="line" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#00D4FF" stop-opacity=".1"/><stop offset=".5" stop-color="#00D4FF" stop-opacity=".55"/><stop offset="1" stop-color="#00D4FF" stop-opacity=".1"/></linearGradient>
+      </defs>
+      <rect width="880" height="470" fill="url(#sky)"/>
+      <path d="M0 330 L90 275 L170 310 L260 250 L360 300 L470 240 L570 290 L680 225 L790 285 L880 250 L880 470 L0 470Z" fill="#0A2149" opacity=".65"/>
+      <path d="M0 375 L120 330 L230 360 L340 310 L460 355 L590 300 L720 350 L880 310 L880 470 L0 470Z" fill="#081A3B" opacity=".85"/>
+      <g stroke="#3D8BFF" stroke-width="1.5" fill="none" opacity=".55">
+        <path d="M150 400 L172 140 L194 400 M158 340 L186 340 M162 285 L182 285 M166 230 L178 230 M172 140 L172 400"/>
+        <path d="M150 400 L172 140 M194 400 L172 140 M158 340 L194 400 M186 340 L150 400" opacity=".5"/>
+        <path d="M120 210 L224 210 M132 258 L212 258 M140 305 L204 305"/>
+        <path d="M150 400 L172 140 L194 400" stroke-width="2"/>
+      </g>
+      <g stroke="#4CA0FF" stroke-width="1.6" fill="none" opacity=".7">
+        <path d="M620 420 L652 105 L684 420 M632 350 L672 350 M637 290 L667 290 M642 230 L662 230 M648 170 L656 170 M652 105 L652 420"/>
+        <path d="M620 420 L652 105 M684 420 L652 105" stroke-width="2.2"/>
+        <path d="M582 175 L722 175 M594 232 L710 232 M604 292 L700 292 M614 352 L690 352"/>
+        <path d="M620 420 L652 105 L684 420" stroke-width="1"/>
+      </g>
+      <path d="M0 165 Q320 235 582 175 Q700 150 880 195" stroke="url(#line)" stroke-width="1.6" fill="none"/>
+      <path d="M0 215 Q320 275 594 232 Q730 210 880 250" stroke="url(#line)" stroke-width="1.4" fill="none"/>
+      <path d="M0 265 Q320 320 604 292 Q740 275 880 310" stroke="url(#line)" stroke-width="1.2" fill="none"/>
+      <path d="M224 210 Q420 245 582 175" stroke="url(#line)" stroke-width="1.2" fill="none"/>
+      <path d="M212 258 Q420 295 594 232" stroke="url(#line)" stroke-width="1.1" fill="none"/>
+      <g stroke="#5AA6FF" stroke-width="1.5" fill="none" opacity=".6">
+        <path d="M350 420 L360 200 L370 420 M350 420 L370 420 M355 330 L365 330 M357 270 L363 270"/>
+        <path d="M280 200 L470 200 M360 175 L360 200 M280 200 L360 175 L470 200"/>
+        <path d="M440 200 L440 265 M436 265 L444 265 M440 265 L440 275"/>
+        <path d="M360 200 L280 200 M360 200 L360 175" stroke-width="2"/>
+      </g>
+      <path d="M0 420 L880 420" stroke="#1C5FD6" stroke-width="2" opacity=".7"/>
+      <path d="M0 420 L880 420" stroke="#00D4FF" stroke-width="8" opacity=".12"/>
+      <g fill="#00D4FF">
+        <circle cx="240" cy="120" r="2" opacity=".8"/><circle cx="420" cy="90" r="1.5" opacity=".6"/>
+        <circle cx="520" cy="160" r="2" opacity=".5"/><circle cx="760" cy="130" r="2.5" opacity=".7"/>
+        <circle cx="300" cy="240" r="1.5" opacity=".5"/><circle cx="720" cy="260" r="1.5" opacity=".6"/>
+        <circle cx="110" cy="180" r="1.5" opacity=".5"/><circle cx="810" cy="330" r="2" opacity=".4"/>
+      </g>
+    </svg>
+
+    <div class="top-brand">
+      <div class="brand-mark"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M12 2L3 6.5v6c0 5 3.8 8.7 9 9.5 5.2-.8 9-4.5 9-9.5v-6L12 2Z" stroke="#fff" stroke-width="1.7" stroke-linejoin="round"/><path d="M13.2 6.5L8.5 12.6h3.3l-1 5 4.7-6.1h-3.3l1-5Z" fill="#fff"/></svg></div>
+      <div><div class="brand-cn">电力安全智能监管</div><div class="brand-en">POWER CONSTRUCTION AI SAFETY</div></div>
+    </div>
+
+    <div class="copy">
+      <div class="kicker"><span class="pulse"></span>AI 视觉 · 边缘计算 · 大模型研判</div>
+      <h1>电力施工现场<br><span class="ai">AI 安全监管平台</span></h1>
+      <div class="slogan">视频流实时接入<span>|</span>AI违章智能识别<span>|</span>告警工单闭环<span>|</span>监管数据大屏</div>
+    </div>
+
+    <div class="feats">
+      <div class="feat"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M8 21h8M12 18v3M10 9l4 2-4 2V9Z"/></svg></div><b>多协议视频接入</b><small>RTSP/GB28181/ONVIF</small></div>
+      <div class="feat"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 1v4M12 19v4M1 12h4M19 12h4"/></svg></div><b>秒级违章识别</b><small>大模型二次研判降误报</small></div>
+      <div class="feat"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div><b>工单闭环督办</b><small>发现到归档全程留痕</small></div>
+      <div class="feat"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 5-7"/></svg></div><b>态势一屏总览</b><small>WebSocket 秒级刷新</small></div>
+    </div>
+    <div class="foot">建设遵循「视频从现场来，识别在边缘与平台做，整改向班组闭环去」 · <b>v1.0 · 2026年12月</b></div>
+  </div>
+
+  <div class="panel">
+    <div class="corner"></div>
+    <div class="form-card">
+      <div class="form-head">
+        <div class="mini"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 2L3 6.5v6c0 5 3.8 8.7 9 9.5 5.2-.8 9-4.5 9-9.5v-6L12 2Z" stroke="#fff" stroke-width="1.7" stroke-linejoin="round"/><path d="M13.2 6.5L8.5 12.6h3.3l-1 5 4.7-6.1h-3.3l1-5Z" fill="#fff"/></svg></div>
+        <h2>欢迎登录</h2>
+        <p>请使用统一身份认证账号登录安全监管平台</p>
+      </div>
+
+      <div class="field2">
+        <label>身份类型</label>
+        <div class="inp" id="roleBox">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <select id="role">
+            <option value="ADMIN">系统管理员</option>
+            <option value="OWNER">建设单位 / 业主项目部</option>
+            <option value="MANAGER">施工项目部</option>
+            <option value="SUPERVISOR">监理单位</option>
+            <option value="REGULATOR">安全监督机构</option>
+            <option value="WORKER">班组作业层</option>
+          </select>
+          <span class="arrow"></span>
+        </div>
+      </div>
+      <div class="field2">
+        <label>账号 / 工号</label>
+        <div class="inp focus" id="userBox">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <input id="username" value="admin" autocomplete="username" placeholder="请输入账号">
+        </div>
+      </div>
+      <div class="field2">
+        <label>登录密码</label>
+        <div class="inp" id="pwdBox">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <input type="password" id="password" value="admin123" autocomplete="current-password" placeholder="请输入登录密码">
+          <span class="eye" id="eyeBtn" title="显示/隐藏密码"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" style="width:16px;height:16px"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8Z"/><circle cx="12" cy="12" r="3"/></svg></span>
+        </div>
+      </div>
+      <div class="field2">
+        <label>图形验证码</label>
+        <div class="code-row">
+          <div class="inp"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg><input id="captchaInput" placeholder="请输入右侧验证码" maxlength="4" autocomplete="off"></div>
+          <div class="captcha" id="captcha" title="点击刷新验证码"></div>
+        </div>
+      </div>
+      <div class="opts">
+        <span class="chk" id="rememberChk"><span class="box"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6l2.5 2.5L10 3"/></svg></span>记住登录状态</span>
+        <span class="link" id="forgotLink">忘记密码？</span>
+      </div>
+      <div class="err" id="loginError"></div>
+      <button class="submit" id="loginBtn" type="button">登 录 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      <div class="secure"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="M9 12l2 2 4-4"/></svg>JWT 无状态认证 · RBAC 权限控制 · 全链路操作留痕</div>
+      <div class="demo-tip">演示账号已预填 <b>admin / admin123</b>，切换身份类型会自动匹配对应演示账号</div>
+    </div>
+    <div class="version">版本 v1.0 · 支持私有化部署 · 等保2.0 合规设计</div>
+  </div>
+</div>
+</div>
+<script src="js/site.js"></script>
+<script>
+(function () {
+  var stage = document.getElementById('stage');
+  function fit() {
+    var s = Math.min(window.innerWidth / 1440, window.innerHeight / 900);
+    stage.style.transform = 'translate(-50%,-50%) scale(' + s + ')';
+  }
+  window.addEventListener('resize', fit); fit();
+
+  if (Site.getToken()) { location.replace('app.html'); return; }
+
+  var roleSel = document.getElementById('role');
+  var username = document.getElementById('username');
+  var password = document.getElementById('password');
+  var captchaInput = document.getElementById('captchaInput');
+  var errEl = document.getElementById('loginError');
+  var btn = document.getElementById('loginBtn');
+  var remember = true;
+  var CAPTCHA = '';
+
+  function genCaptcha() {
+    var chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+    var code = '';
+    for (var i = 0; i < 4; i++) code += chars[Math.floor(Math.random() * chars.length)];
+    CAPTCHA = code;
+    var colors = ['#165DFF', '#00A8C6', '#F56A3F', '#8B5CF6'];
+    var svg = '<svg viewBox="0 0 112 44" width="112" height="44">' +
+      '<path d="M6 8 L106 12 M4 34 L108 30" stroke="#BFD4F5" stroke-width="1"/>' +
+      '<path d="M12 24 Q56 10 100 26" stroke="#D6E5FF" stroke-width="1" fill="none"/>';
+    for (var j = 0; j < 4; j++) {
+      var x = 10 + j * 24, y = 31 + (j % 2 ? 0 : 2), rot = (j % 2 ? -1 : 1) * (5 + Math.random() * 6);
+      svg += '<text x="' + x + '" y="' + y + '" font-family="Consolas,monospace" font-size="24" font-weight="700" fill="' +
+        colors[j % colors.length] + '" transform="rotate(' + rot.toFixed(1) + ' ' + (x + 9) + ' 24)">' + code[j] + '</text>';
+    }
+    document.getElementById('captcha').innerHTML = svg + '</svg>';
+  }
+  genCaptcha();
+  document.getElementById('captcha').addEventListener('click', function () { genCaptcha(); captchaInput.value = ''; });
+
+  roleSel.addEventListener('change', function () {
+    var pair = Site.ROLE_USER[roleSel.value] || ['admin', 'admin123'];
+    username.value = pair[0]; password.value = pair[1];
+    errEl.textContent = '';
+  });
+
+  document.getElementById('eyeBtn').addEventListener('click', function () {
+    password.type = password.type === 'password' ? 'text' : 'password';
+  });
+
+  var chk = document.getElementById('rememberChk');
+  chk.addEventListener('click', function () {
+    remember = !remember;
+    chk.classList.toggle('off', !remember);
+  });
+
+  document.getElementById('forgotLink').addEventListener('click', function () {
+    Site.toast('请联系系统管理员重置密码（演示账号：admin / admin123）', 'warn');
+  });
+
+  // 输入框聚焦态
+  [document.getElementById('roleBox'), document.getElementById('userBox'), document.getElementById('pwdBox')]
+    .concat(Array.prototype.slice.call(document.querySelectorAll('.code-row .inp')))
+    .forEach(function (box) {
+      var input = box.querySelector('input,select');
+      if (!input) return;
+      input.addEventListener('focus', function () { box.classList.add('focus'); });
+      input.addEventListener('blur', function () { box.classList.remove('focus'); });
+    });
+
+  function showError(msg) { errEl.textContent = msg || ''; }
+
+  function doLogin() {
+    var u = username.value.trim(), p = password.value, role = roleSel.value, cap = captchaInput.value.trim();
+    if (!u) { showError('请输入账号 / 工号'); username.focus(); return; }
+    if (!p) { showError('请输入登录密码'); password.focus(); return; }
+    if (!cap) { showError('请输入图形验证码'); captchaInput.focus(); return; }
+    if (cap.toUpperCase() !== CAPTCHA) {
+      genCaptcha(); captchaInput.value = ''; showError('验证码错误，请重新输入'); captchaInput.focus(); return;
+    }
+    showError('');
+    btn.classList.add('busy');
+    fetch('/api/auth/login', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ username: u, password: p, role: role })
+    }).then(function (resp) {
+      return resp.json().catch(function () { return null; }).then(function (data) {
+        if (!resp.ok || !data || data.code !== 200) throw new Error((data && data.message) || ('登录失败（' + resp.status + '）'));
+        var r = data.data;
+        Site.saveAuth(r.token, { userId: r.userId, username: r.username, realName: r.realName, role: r.role }, remember);
+        location.href = 'app.html';
+      });
+    }).catch(function (e) {
+      var msg = e && e.message ? e.message : '登录失败';
+      if (/Failed to fetch|NetworkError|Load failed/i.test(msg)) msg = '无法连接后端服务，请确认后端已启动（默认 http://localhost:8080）';
+      genCaptcha(); captchaInput.value = '';
+      showError(msg);
+      btn.classList.remove('busy');
+    });
+  }
+
+  btn.addEventListener('click', doLogin);
+  [username, password, captchaInput].forEach(function (el) {
+    el.addEventListener('keydown', function (e) { if (e.key === 'Enter') doLogin(); });
+  });
+})();
+</script>
+</body></html>
