@@ -123,8 +123,8 @@ backend/
 - `dto`：模块对外请求/响应模型
 - `util`：无状态工具类（JWT、检测框、单号、时间序列、FFmpeg 拉流器）
 - `config`：模块专属配置属性与 Spring 配置（安全、WebSocket、资源映射等）
-- `src/main/resources/modules/<module>/static`：模块自有静态资源，由 `ModuleAssetConfig` 映射到 `/module-assets/<module>/**`
-- `src/test/java/.../modules/<module>`：模块级单元测试
+- `../../safety-server`：模块自有静态资源，由 `ModuleAssetConfig` 映射到 `/module-assets/<module>/**`
+- `../../safety-server`：模块级单元测试
 
 ### 模块配置属性
 
@@ -237,7 +237,7 @@ demo-site.mp4 ──FFmpeg 循环推流──▶ 中继 node-media-server (RTMP 
 
 ## 8. 前端实时刷新策略
 
-- `src/utils/ws.js` 维护全局唯一 WebSocket 连接，3 秒自动重连，`wsConnected` 驱动顶部状态灯
+- `../../safety-server` 维护全局唯一 WebSocket 连接，3 秒自动重连，`wsConnected` 驱动顶部状态灯
 - 大屏：收到 `ALERT` 立即插入实时告警列表并高亮，700ms 防抖后重新拉取 `/api/dashboard/overview`；另每 30s 定时刷新兜底
 - 告警页：收到 `ALERT` 后在首页时刷新列表
 - 工单页：收到 `WORKORDER` 后刷新列表，如当前正在查看该工单详情则同步刷新详情
