@@ -81,7 +81,7 @@
                 <groupId>org.springframework.boot</groupId>
                 <artifactId>spring-boot-maven-plugin</artifactId>
                 <configuration>
-                    <mainClass>com.power.safety.server.SafetySupervisionApplication</mainClass>
+                    <mainClass>com.power.safety.SafetySupervisionApplication</mainClass>
                 </configuration>
                 <executions>
                     <execution>
